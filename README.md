@@ -1,4 +1,7 @@
 # V&D Cloud
+
+[GitHub profile](https://github.com/MJNolan37) / [Portfolio](https://github.com/MJNolan37/Portfolio) / V&D Cloud
+
 ### Can the Ichimoku cloud's regime logic work on volatility and dispersion instead of price?
 
 A personal research project, and a negative result reported in full.
