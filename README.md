@@ -1,5 +1,7 @@
 # V&D Cloud
 
+**Augur observatory:** This research and its existing **Volatility & Dispersion Atlas** form the market-regime observatory of [Augur](https://github.com/MJNolan37/augur). The public Atlas displays a manually refreshed historical market-data snapshot, not live quotes or a personal account. The original dashboard URL, findings, and research methodology are preserved.
+
 [GitHub profile](https://github.com/MJNolan37) / [Portfolio](https://github.com/MJNolan37/Portfolio) / V&D Cloud
 
 ### Can the Ichimoku cloud's regime logic work on volatility and dispersion instead of price?
