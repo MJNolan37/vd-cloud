@@ -1,6 +1,6 @@
 # V&D Cloud
 
-**Augur observatory:** This research and its existing **Volatility & Dispersion Atlas** form the market-regime observatory of [Augur](https://github.com/MJNolan37/augur). The public Atlas displays a manually refreshed historical market-data snapshot, not live quotes or a personal account. The original dashboard URL, findings, and research methodology are preserved.
+**Augur observatory:** This research and its existing **Volatility & Dispersion Atlas** form the market-regime observatory of [Augur](https://github.com/MJNolan37/augur). **Public preview — synthetic data.** The full QQQ/TQQQ Atlas is maintained locally; public historical-market-data publication is in preparation while provider permissions are reviewed. The original dashboard URL, findings, and research methodology are preserved.
 
 [GitHub profile](https://github.com/MJNolan37) / [Portfolio](https://github.com/MJNolan37/Portfolio) / V&D Cloud
 
@@ -24,7 +24,7 @@ The open question is whether these measures add information beyond simpler basel
 
 ### [Open the Atlas dashboard →](https://mjnolan37.github.io/vd-cloud/)
 
-Atlas is the browser-based companion to this self-study research project. It turns the measures explored here into a readable TQQQ monitoring view, using QQQ as a return-alignment benchmark. No download or installation is needed to view the hosted dashboard. **It displays a manually regenerated daily-data snapshot, not live quotes.**
+Atlas is the browser-based companion to this self-study research project. It turns the measures explored here into a readable TQQQ monitoring view, using QQQ as a return-alignment benchmark. No installation is needed. The public preview uses fictional SIM-3X and SIM-1X data to demonstrate the same analytical workflow; it does not represent QQQ or TQQQ market observations.
 
 
 **Verified execution:** on October 13, 2026 (America/Los_Angeles), the revised code completed on Windows with Python 3.12.1. All 22 tests passed, including the HAC comparison. The market-data run and cached replay matched on all 27 recorded output hashes; missing-data, cloud-span, and split-boundary invariant checks passed. Figures below come from that verified run. Execution success establishes computational consistency, not statistical validity.
@@ -46,7 +46,7 @@ The research window is **2015-01-01 through 2026-05-29**. `config.END_DATE` is `
 
 - **Phase 1:** QQQ realized volatility; dispersion across the fixed 40-stock basket listed in Notebook 01; QQQ and TQQQ forward returns.
 - **Phase 2 / 2B:** EFA as the primary outcome and volatility benchmark; 13 developed-market country ETFs for dispersion. URTH is context only and excluded from signal construction.
-- **Atlas:** TQQQ and QQQ adjusted prices and volume, using current-year observations with pre-year warm-up data.
+- **Atlas (local research):** TQQQ and QQQ adjusted prices and volume, using current-year observations with pre-year warm-up data. The public demo uses independently seeded fictional prices and volume.
 
 Downloads use `yfinance` with `auto_adjust=True`. The first run downloads Yahoo data; subsequent runs reuse hash-verified local CSV caches unless `--refresh` is requested. Yahoo can revise history, and dependencies or data availability can alter results. A new download is a rerun, not exact reproduction of an archived dataset. No redistribution permission is inferred from public accessibility; caches stay local and untracked.
 
@@ -124,7 +124,7 @@ python scripts/reproduce.py
 python scripts/check_invariants.py
 ```
 
-On macOS/Linux, install `requirements.txt`, activate with `source .venv/bin/activate`, and use `export VD_CLOUD_STRICT_TESTS=1`; that platform combination has not been validated by this Windows run. Use `--offline` to require the same cached datasets, or `--refresh` to download new ones. Add `--atlas` to regenerate the current-year HTML; combine it with `--refresh` for a current snapshot, because a cached current-year download is otherwise reused. `check_invariants.py` re-reads the cached data and confirms that missing prices produce no returns, every label has both spans, and no earlier-period outcome crosses the split. Offline replay requires a successful prior download with matching parameters; the uncached archived analysis cannot be reproduced exactly.
+On macOS/Linux, install `requirements.txt`, activate with `source .venv/bin/activate`, and use `export VD_CLOUD_STRICT_TESTS=1`; that platform combination has not been validated by this Windows run. Use `--offline` to require the same cached datasets, or `--refresh` to download new ones. Add `--atlas` to regenerate the private current-year HTML under ignored `data/atlas-local/`; combine it with `--refresh` for a current snapshot. For the public synthetic dashboard, run `python scripts/build_synthetic_atlas.py` instead. `check_invariants.py` re-reads the cached data and confirms that missing prices produce no returns, every label has both spans, and no earlier-period outcome crosses the split. Offline replay requires a successful prior download with matching parameters; the uncached archived analysis cannot be reproduced exactly.
 
 The runner executes notebook code in order, exports result tables and `results/headline_summary.json`, regenerates five figures, and writes data hashes, versions, commit, dirty status, run status, and output hashes to `results/run_manifest.json`. Successful execution also writes `results/requirements-run.txt`, recording the actual environment rather than claiming a prevalidated lock. The first run analyzes the parsed cache rather than the in-memory download, so an `--offline` replay should reproduce every output hash exactly. The checked-in [run manifest](results/run_manifest.json) and [invariant report](results/invariant_checks.json) describe the verified execution. Research notebook Markdown was subsequently updated without changing its executable cells. Atlas presentation cells were then revised without changing its data-calculation cells; the [layout validation record](results/atlas_layout_validation.json) records that separate change. [`results/documentation_update_provenance.json`](results/documentation_update_provenance.json) connects the validated source fingerprints to these subsequent revisions. Review future manifests and tables before revising conclusions. Failed runs can leave partial outputs; these do not constitute a completed study.
 
@@ -165,9 +165,9 @@ Atlas grew from that process as a lighter monitoring instrument. It carries the 
 
 **[Open Atlas in your browser →](https://mjnolan37.github.io/vd-cloud/)** · [Dashboard guide and calculations](atlas/README.md)
 
-The current snapshot's latest market observation is **2026-10-13**. GitHub Pages serves the saved HTML; opening the site does not download new market prices. Regenerate the dashboard and publish the updated HTML to refresh it. For offline viewing, download [`atlas/index.html`](atlas/index.html) and open it in a browser. GitHub's file viewer displays repository files; the link above opens the dashboard itself.
+The public demonstration contains 261 simulated weekday observations in 2025, not actual market data. The real-data edition remains local while public data permissions are being reviewed. GitHub Pages serves the saved synthetic HTML without downloading prices. To reproduce the demo, run `python scripts/build_synthetic_atlas.py`; for an offline self-contained version add `--offline-copy`. Historical validation records describe earlier research runs, not the synthetic preview.
 
-Publishing is handled by [the Pages workflow](.github/workflows/publish-atlas.yml), which deploys only the saved dashboard when its HTML changes on `main`. It does not execute the research notebooks or fetch Yahoo data.
+Publishing is handled by [the Pages workflow](.github/workflows/publish-atlas.yml), which deploys only the saved synthetic dashboard when its HTML changes on `main`. It does not execute the research notebooks or fetch Yahoo data.
 
 ## AI-Assisted Development
 

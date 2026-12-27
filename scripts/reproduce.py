@@ -40,7 +40,7 @@ def execute(path):
         if cell["cell_type"] == "code":
             print(f"{path.name}: cell {i}", flush=True)
             exec(compile("".join(cell["source"]), f"{path.name}:cell{i}", "exec"), namespace)
-    output = ROOT / "results" / path.stem
+    output = ROOT / "data" / "atlas-local" if path.stem == "atlas_observatory" else ROOT / "results" / path.stem
     output.mkdir(parents=True, exist_ok=True)
     for name in EXPORTS.get(path.stem, []):
         value = namespace[name]
@@ -176,7 +176,7 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--offline", action="store_true", help="Require hash-verified local cached downloads")
     modes.add_argument("--refresh", action="store_true", help="Replace local downloads with new Yahoo responses")
-    parser.add_argument("--atlas", action="store_true", help="Also regenerate the current-year Atlas HTML")
+    parser.add_argument("--atlas", action="store_true", help="Also regenerate the private current-year Atlas HTML under data/atlas-local")
     args = parser.parse_args()
     os.environ["VD_CLOUD_OFFLINE"] = "1" if args.offline else "0"
     os.environ["VD_CLOUD_REFRESH"] = "1" if args.refresh else "0"
@@ -209,7 +209,7 @@ def main():
         outputs = [*sorted(results.rglob("*.csv")), results/"headline_summary.json", results/"requirements-run.txt",
                    *[ROOT/"figures"/f for f in FIGURES]]
         if args.atlas:
-            outputs.append(ROOT/"atlas"/"index.html")
+            outputs.extend([ROOT/"data"/"atlas-local"/"index.html", ROOT/"data"/"atlas-local"/"metrics.csv"])
         manifest["output_sha256"] = {p.relative_to(ROOT).as_posix(): sha256(p) for p in outputs}
         manifest["status"] = "complete"
     except Exception as exc:

@@ -1,7 +1,7 @@
 {
-  "fingerprint": "852fd845f1ce3f012ee8125c72cc349f20d437d8b73b62921cdd593adfa14260",
-  "generated_at_utc": "2026-10-14T06:20:51.528828+00:00",
-  "latest_market_observation": "2026-10-13",
+  "fingerprint": "47931315350693a9be33f3f560868b4b7d79b75a2af91ec2794327cdb3894c57",
+  "generated_at_utc": "2026-12-27T00:00:00+00:00",
+  "latest_simulated_date": "2025-12-31",
   "timezone": "America/Los_Angeles",
-  "data_mode": "daily_snapshot_manual_refresh"
+  "data_mode": "synthetic_demo"
 }
